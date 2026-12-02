@@ -5,7 +5,7 @@ lazy val commonSettings = Seq(
   organization := "org.combinators",
 
   scalaVersion := "3.9.0",
-  crossScalaVersions := Seq("2.13.18", "3.3.9", scalaVersion.value),
+  crossScalaVersions := Seq("2.13.18", scalaVersion.value),
 
   resolvers += Resolver.typesafeRepo("releases"),
 
