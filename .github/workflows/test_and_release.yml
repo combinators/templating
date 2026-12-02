@@ -21,28 +21,28 @@ jobs:
     - name: Run tests
       shell: bash
       run: sbt +test
-  coverage:
-    runs-on: ubuntu-latest
-    needs: test
-    steps:
-    - uses: actions/checkout@v7
-    - name: Setup JDK
-      uses: actions/setup-java@v6
-      with:
-        distribution: temurin
-        java-version: 25
-    - name: Setup sbt launcher
-      uses: sbt/setup-sbt@v1
-    - name: Analyze coverage
-      run: sbt clean coverage +test
-    - name: Update coverage report 
-      env:
-        COVERALLS_REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        COVERALLS_FLAG_NAME: Scala ${{ matrix.scala }}
-      run: sbt coverageReport coveralls
+#  coverage:
+#    runs-on: ubuntu-latest
+#    needs: test
+#    steps:
+#    - uses: actions/checkout@v7
+#    - name: Setup JDK
+#      uses: actions/setup-java@v6
+#      with:
+#        distribution: temurin
+#        java-version: 25
+#    - name: Setup sbt launcher
+#      uses: sbt/setup-sbt@v1
+#    - name: Analyze coverage
+#      run: sbt clean coverage +test
+#    - name: Update coverage report
+#      env:
+#        COVERALLS_REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+#        COVERALLS_FLAG_NAME: Scala ${{ matrix.scala }}
+#      run: sbt coverageReport coveralls
   release:
     runs-on: ubuntu-latest
-    needs: [ test, coverage ]
+    needs: [ test ] #[ test, coverage ]
     steps:
     - uses: actions/checkout@v7
     - name: Check if we are head of master 
